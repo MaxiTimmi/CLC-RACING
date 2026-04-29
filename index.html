@@ -1,0 +1,290 @@
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --clc-dark:#0a2a1a;
+  --clc-green:#0d3d25;
+  --clc-mid:#1a5c38;
+  --clc-gold:#c9963a;
+  --clc-gold-light:#e8b84b;
+  --clc-text:#e8e0d0;
+  --clc-text-muted:#8aab96;
+  --clc-border:#1f4d31;
+  --clc-surface:#112e1c;
+}
+body{background:var(--clc-dark);color:var(--clc-text);font-family:var(--font-sans)}
+.wrap{padding:20px 16px;background:var(--clc-dark);min-height:500px}
+.header{text-align:center;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid var(--clc-border)}
+.header-title{font-size:28px;font-weight:500;letter-spacing:.04em;margin-bottom:2px}
+.header-title .clc{color:var(--clc-gold-light)}
+.header-title .racing{color:var(--clc-text)}
+.header-sub{font-size:12px;color:var(--clc-text-muted);letter-spacing:.08em;text-transform:uppercase;margin-bottom:16px}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:20px}
+.metric{background:var(--clc-surface);border:0.5px solid var(--clc-border);border-radius:8px;padding:12px 14px}
+.metric-label{font-size:10px;color:var(--clc-text-muted);text-transform:uppercase;letter-spacing:.06em;margin-bottom:4px}
+.metric-val{font-size:20px;font-weight:500;color:var(--clc-gold-light)}
+.metric-sub{font-size:10px;color:var(--clc-text-muted);margin-top:2px}
+.tab-bar{display:flex;gap:0;margin-bottom:16px;border-bottom:1px solid var(--clc-border)}
+.tab{padding:9px 18px;font-size:12px;cursor:pointer;border:none;background:none;color:var(--clc-text-muted);border-bottom:2px solid transparent;margin-bottom:-1px;letter-spacing:.04em;transition:color .15s}
+.tab.active{color:var(--clc-gold-light);border-bottom-color:var(--clc-gold)}
+.tab:hover:not(.active){color:var(--clc-text)}
+.section{display:none}.section.active{display:block}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+thead th{text-align:left;padding:8px 10px;font-size:10px;font-weight:500;color:var(--clc-text-muted);border-bottom:1px solid var(--clc-border);text-transform:uppercase;letter-spacing:.06em}
+tbody td{padding:9px 10px;border-bottom:0.5px solid var(--clc-border);color:var(--clc-text)}
+tbody tr:last-child td{border-bottom:none}
+tbody tr:hover td{background:var(--clc-surface)}
+.gold-row td{color:var(--clc-gold-light)!important;font-weight:500}
+.silver-row td{color:#c8c8c8!important;font-weight:500}
+.bronze-row td{color:#cd7f4a!important;font-weight:500}
+.team-dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex-shrink:0}
+.badge{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:500}
+.delta-up{background:#1a3d1a;color:#7dcf7d;font-size:10px;padding:2px 5px;border-radius:3px}
+.delta-dn{background:#3d1a1a;color:#cf7d7d;font-size:10px;padding:2px 5px;border-radius:3px}
+.delta-same{color:var(--clc-text-muted);font-size:11px}
+.bar-row{display:flex;align-items:center;gap:10px;margin-bottom:7px}
+.bar-label{font-size:11px;color:var(--clc-text-muted);width:100px;text-align:right;flex-shrink:0}
+.bar-track{flex:1;background:var(--clc-surface);border-radius:3px;height:20px;position:relative;border:0.5px solid var(--clc-border)}
+.bar-fill{height:100%;border-radius:3px;display:flex;align-items:center;padding-left:8px;font-size:11px;font-weight:500}
+.race-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.race-card{background:var(--clc-surface);border:0.5px solid var(--clc-border);border-radius:8px;padding:12px}
+.race-name{font-size:12px;font-weight:500;color:var(--clc-gold-light);margin-bottom:8px;padding-bottom:6px;border-bottom:0.5px solid var(--clc-border)}
+.podium-row{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:11px;color:var(--clc-text)}
+.podium-num{width:15px;height:15px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:500;flex-shrink:0}
+.p1n{background:var(--clc-gold);color:#2a1800}
+.p2n{background:#8a8a8a;color:#1a1a1a}
+.p3n{background:#7a4a2a;color:#ffdcc8}
+.schedule-row{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-bottom:0.5px solid var(--clc-border);font-size:12.5px}
+.schedule-row:last-child{border-bottom:none}
+.schedule-row.done{opacity:.5}
+.schedule-row.live{background:var(--clc-mid);border-left:3px solid var(--clc-gold)}
+.schedule-row.upcoming{color:var(--clc-text-muted)}
+.r-num{font-size:10px;color:var(--clc-gold);font-weight:500;width:28px}
+.r-flag{font-size:14px;width:24px}
+.r-name{flex:1;margin-left:6px}
+.r-date{font-size:11px;color:var(--clc-text-muted)}
+.r-status{font-size:10px;padding:2px 8px;border-radius:10px;margin-left:8px}
+.done-badge{background:#1a3d1a;color:#7dcf7d}
+.live-badge{background:var(--clc-gold);color:#1a0a00;font-weight:500}
+.upcoming-badge{background:var(--clc-surface);color:var(--clc-text-muted)}
+</style>
+
+<div class="wrap">
+  <div class="header">
+    <div style="font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--clc-text-muted);margin-bottom:6px">Official Championship</div>
+    <div class="header-title"><span class="clc">CLC</span> <span class="racing">RACING</span></div>
+    <div class="header-sub">F1 League · Season 2</div>
+    <div class="metrics">
+      <div class="metric"><div class="metric-label">Leader</div><div class="metric-val">AF7</div><div class="metric-sub">Haas · 26 pts</div></div>
+      <div class="metric"><div class="metric-label">Races done</div><div class="metric-val">1/10</div><div class="metric-sub">R1 · Australia</div></div>
+      <div class="metric"><div class="metric-label">Drivers</div><div class="metric-val">26</div><div class="metric-sub">11 constructors</div></div>
+      <div class="metric"><div class="metric-label">Champion gap</div><div class="metric-val">8 pts</div><div class="metric-sub">AF7 vs Mohi</div></div>
+    </div>
+  </div>
+
+  <div class="tab-bar">
+    <button class="tab active" onclick="showTab('drivers',this)">Driver Standings</button>
+    <button class="tab" onclick="showTab('constructors',this)">Constructors</button>
+    <button class="tab" onclick="showTab('races',this)">Race Results</button>
+    <button class="tab" onclick="showTab('schedule',this)">Schedule</button>
+    <button class="tab" onclick="showTab('chart',this)">Points Chart</button>
+  </div>
+
+  <div id="drivers" class="section active">
+    <table>
+      <thead><tr>
+        <th style="width:32px">Pos</th>
+        <th>Driver</th>
+        <th>Team</th>
+        <th style="text-align:left">Pts</th>
+        <th style="text-align:center">Wins</th>
+        <th style="text-align:center">Pods</th>
+        <th style="text-align:center">Best</th>
+        <th style="text-align:center">+/-</th>
+      </tr></thead>
+      <tbody id="driver-tbody"></tbody>
+    </table>
+  </div>
+
+  <div id="constructors" class="section">
+    <table>
+      <thead><tr>
+        <th style="width:32px">Pos</th>
+        <th>Constructor</th>
+        <th style="text-align:left">Pts</th>
+        <th style="text-align:center">Wins</th>
+        <th style="text-align:center">Pods</th>
+      </tr></thead>
+      <tbody id="con-tbody"></tbody>
+    </table>
+  </div>
+
+  <div id="races" class="section">
+    <div class="race-grid" id="race-grid"></div>
+  </div>
+
+  <div id="schedule" class="section">
+    <div id="sched-list" style="background:var(--clc-surface);border:0.5px solid var(--clc-border);border-radius:8px;overflow:hidden"></div>
+  </div>
+
+  <div id="chart" class="section">
+    <div style="font-size:10px;color:var(--clc-text-muted);margin-bottom:12px;text-transform:uppercase;letter-spacing:.06em">Points after R1 — top 10 drivers</div>
+    <div id="bars"></div>
+  </div>
+</div>
+
+<script>
+const TC={
+  'Haas':'#B6BABD','Alpine':'#0093CC','Williams':'#64C4FF','Red Bull':'#3671C6',
+  'Ferrari':'#E8002D','McLaren':'#FF8000','Mercedes':'#00D2BE','VCARB':'#6692FF',
+  'Aston Martin':'#229971','Kick':'#52E252','Reserve':'#8aab96'
+};
+
+const drivers=[
+  {pos:1,driver:'AF7',team:'Haas',pts:26,wins:1,pods:1,best:'1',delta:'–'},
+  {pos:2,driver:'Mohi',team:'Alpine',pts:18,wins:0,pods:1,best:'2',delta:'–'},
+  {pos:3,driver:'Onur',team:'Alpine',pts:15,wins:0,pods:1,best:'3',delta:'–'},
+  {pos:4,driver:'Worseturnip',team:'Williams',pts:12,wins:0,pods:0,best:'4',delta:'–'},
+  {pos:5,driver:'OhHellYeah',team:'Red Bull',pts:10,wins:0,pods:0,best:'5',delta:'–'},
+  {pos:6,driver:'MaxiTimmi',team:'Ferrari',pts:8,wins:0,pods:0,best:'6',delta:'–'},
+  {pos:7,driver:'MrDzr',team:'Ferrari',pts:6,wins:0,pods:0,best:'7',delta:'–'},
+  {pos:8,driver:'OceanCrew',team:'Mercedes',pts:4,wins:0,pods:0,best:'8',delta:'–'},
+  {pos:9,driver:'Conz',team:'VCARB',pts:2,wins:0,pods:0,best:'9',delta:'–'},
+  {pos:10,driver:'Adamwilco',team:'Red Bull',pts:1,wins:0,pods:0,best:'10',delta:'–'},
+  {pos:11,driver:'Curly',team:'VCARB',pts:0,wins:0,pods:0,best:'11',delta:'–'},
+  {pos:11,driver:'Bateman',team:'McLaren',pts:0,wins:0,pods:0,best:'12',delta:'–'},
+  {pos:11,driver:'SolBladex',team:'Mercedes',pts:0,wins:0,pods:0,best:'13',delta:'–'},
+  {pos:11,driver:'Hung Gorilla',team:'Reserve',pts:0,wins:0,pods:0,best:'14',delta:'–'},
+  {pos:11,driver:'Clayton',team:'Aston Martin',pts:0,wins:0,pods:0,best:'DNF',delta:'–'},
+  {pos:11,driver:'Stefan',team:'Aston Martin',pts:0,wins:0,pods:0,best:'DNF',delta:'–'},
+  {pos:11,driver:'Badman',team:'Kick',pts:0,wins:0,pods:0,best:'DNF',delta:'–'},
+  {pos:11,driver:'Tyrrell',team:'Kick',pts:0,wins:0,pods:0,best:'DNF',delta:'–'},
+  {pos:11,driver:'Joss',team:'Reserve',pts:0,wins:0,pods:0,best:'DNF',delta:'–'},
+  {pos:11,driver:'Nite',team:'Reserve',pts:0,wins:0,pods:0,best:'DNF',delta:'–'},
+  {pos:11,driver:'Fleming',team:'McLaren',pts:0,wins:0,pods:0,best:'DNS',delta:'–'},
+  {pos:11,driver:'Anthrax',team:'Haas',pts:0,wins:0,pods:0,best:'DNS',delta:'–'},
+  {pos:11,driver:'Jim Clark',team:'Reserve',pts:0,wins:0,pods:0,best:'DNS',delta:'–'},
+  {pos:11,driver:'Zeech',team:'Reserve',pts:0,wins:0,pods:0,best:'DNS',delta:'–'},
+  {pos:11,driver:'FZ918',team:'Reserve',pts:0,wins:0,pods:0,best:'DNS',delta:'–'},
+  {pos:11,driver:'Cory',team:'Reserve',pts:0,wins:0,pods:0,best:'DNS',delta:'–'},
+  {pos:11,driver:'Vibhu',team:'Reserve',pts:0,wins:0,pods:0,best:'DNS',delta:'–'},
+];
+
+const tb=document.getElementById('driver-tbody');
+drivers.forEach(d=>{
+  const rowCls=d.pos===1?'gold-row':d.pos===2?'silver-row':d.pos===3?'bronze-row':'';
+  const c=TC[d.team]||'#888';
+  const dh=d.delta==='–'?`<span class="delta-same">–</span>`:d.delta.startsWith('+')?`<span class="delta-up">${d.delta}</span>`:`<span class="delta-dn">${d.delta}</span>`;
+  tb.innerHTML+=`<tr class="${rowCls}">
+    <td style="font-weight:500">${d.pos}</td>
+    <td><div style="display:flex;align-items:center;gap:7px"><span class="team-dot" style="background:${c}"></span>${d.driver}</div></td>
+    <td><span class="badge" style="background:${c}22;color:${c}">${d.team}</span></td>
+    <td style="text-align:left;font-weight:500">${d.pts}</td>
+    <td style="text-align:center">${d.wins}</td>
+    <td style="text-align:center">${d.pods}</td>
+    <td style="text-align:center;font-size:11px;color:var(--clc-text-muted)">${d.best}</td>
+    <td style="text-align:center">${dh}</td>
+  </tr>`;
+});
+
+const constructors=[
+  {pos:1,team:'Haas',pts:26,wins:1,pods:1},
+  {pos:2,team:'Alpine',pts:33,wins:0,pods:2},
+  {pos:3,team:'Williams',pts:12,wins:0,pods:0},
+  {pos:4,team:'Red Bull',pts:11,wins:0,pods:0},
+  {pos:5,team:'Ferrari',pts:14,wins:0,pods:0},
+  {pos:6,team:'Mercedes',pts:4,wins:0,pods:0},
+  {pos:7,team:'VCARB',pts:2,wins:0,pods:0},
+  {pos:8,team:'McLaren',pts:0,wins:0,pods:0},
+  {pos:9,team:'Aston Martin',pts:0,wins:0,pods:0},
+  {pos:10,team:'Kick',pts:0,wins:0,pods:0},
+  {pos:11,team:'Reserve',pts:0,wins:0,pods:0},
+].sort((a,b)=>b.pts-a.pts).map((c,i)=>({...c,pos:i+1}));
+
+const maxCPts=constructors[0].pts;
+const ctb=document.getElementById('con-tbody');
+constructors.forEach(c=>{
+  const col=TC[c.team]||'#888';
+  const barW=maxCPts>0?Math.round((c.pts/maxCPts)*100):0;
+  ctb.innerHTML+=`<tr>
+    <td style="font-weight:500">${c.pos}</td>
+    <td>
+      <div style="display:flex;align-items:center;gap:5px">
+        <span class="team-dot" style="background:${col}"></span>
+        <span style="min-width:100px">${c.team}</span>
+        <div style="flex:1;height:6px;background:var(--clc-surface);border-radius:3px;border:0.5px solid var(--clc-border);max-width:160px">
+          <div style="width:${barW}%;height:100%;background:${col};border-radius:3px;transition:width .6s"></div>
+        </div>
+      </div>
+    </td>
+    <td style="text-align:left;font-weight:500;color:var(--clc-text)">${c.pts}</td>
+    <td style="text-align:center">${c.wins}</td>
+    <td style="text-align:center">${c.pods}</td>
+  </tr>`;
+});
+
+const races=[
+  {name:'Australia',flag:'🇦🇺',p1:'AF7',p2:'Mohi',p3:'Onur',fl:'—',done:true},
+];
+const rg=document.getElementById('race-grid');
+races.forEach(r=>{
+  rg.innerHTML+=`<div class="race-card">
+    <div class="race-name">${r.flag} ${r.name}</div>
+    <div class="podium-row"><span class="podium-num p1n">1</span><span>${r.p1}</span></div>
+    <div class="podium-row"><span class="podium-num p2n">2</span><span>${r.p2}</span></div>
+    <div class="podium-row"><span class="podium-num p3n">3</span><span>${r.p3}</span></div>
+    ${r.fl&&r.fl!=='—'?`<div style="margin-top:7px;padding-top:6px;border-top:0.5px solid var(--clc-border);font-size:10px;color:var(--clc-gold)">FL: ${r.fl}</div>`:''}
+  </div>`;
+});
+const upcoming=[
+{r:'R2', name:'Great Britain', flag:'🇬🇧', date:'3/5/2026'},
+{r:'R3', name:'Qatar', flag:'🇶🇦', date:'10/5/2026'},
+{r:'R4', name:'Bahrain', flag:'🇧🇭', date:'17/5/2026'},
+{r:'R5', name:'Azerbaijan', flag:'🇦🇿', date:'24/5/2026'},
+{r:'R6', name:'Austria', flag:'🇦🇹', date:'31/5/2026'},
+{r:'R7', name:'Japan', flag:'🇯🇵', date:'7/6/2026'},
+{r:'R8', name:'Las Vegas', flag:'🇺🇸', date:'14/6/2026'},
+{r:'R9', name:'Canada', flag:'🇨🇦', date:'21/6/2026'},
+{r:'R10', name:'Mexico', flag:'🇲🇽', date:'28/6/2026'},
+{r:'R11', name:'Imola', flag:'🇮🇹', date:'5/7/2026'},
+{r:'R12', name:'Abu Dhabi', flag:'🇦🇪', date:'12/7/2026'},
+];
+const sl=document.getElementById('sched-list');
+sl.innerHTML=`<div class="schedule-row done"><span class="r-num">R1</span><span class="r-flag">🇦🇺</span><span class="r-name">Australia</span><span class="r-date">26/4/2026</span><span class="r-status done-badge">Done</span></div>`;
+upcoming.forEach(u=>{
+  sl.innerHTML+=`<div class="schedule-row upcoming"><span class="r-num">${u.r}</span><span class="r-flag">${u.flag}</span><span class="r-name">${u.name}</span><span class="r-date">${u.date}</span><span class="r-status upcoming-badge">Upcoming</span></div>`;
+});
+
+const allDrivers = drivers;
+const maxP = Math.max(...allDrivers.map(d => d.pts));
+const barsEl = document.getElementById('bars');
+
+allDrivers.forEach(d=>{
+  const w = maxP>0 ? Math.round((d.pts/maxP)*100) : 0;
+  const c = TC[d.team] || '#888';
+
+  barsEl.innerHTML += `
+  <div class="bar-row">
+    <div class="bar-label">${d.driver}</div>
+    <div class="bar-track">
+      <div class="bar-fill" 
+  style="
+    width:${Math.max(w,0)}%;
+    background:${c}22;
+    color:var(--clc-text);
+    border-left:3px solid ${c};
+  ">
+  ${d.pts > 0 ? `<span style="margin-left:6px">${d.pts}</span>` : ''}
+</div>
+    </div>
+  </div>`;
+});
+
+
+function showTab(id,btn){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  btn.classList.add('active');
+}
+</script>
